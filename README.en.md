@@ -5,6 +5,12 @@
 
 > A zero-dependency native Swift macOS menu bar weather widget crafted in macOS 26 Liquid Glass style with dynamic sky backgrounds, high-contrast native SF Symbols, actual vs. feels-like temperature comparison, and sunrise/sunset arc cards.
 
+## Screenshots
+
+![Main Menu Bar & Popover Preview](介绍图片/项目主界面预览.jpg)
+
+![Dynamic Atmospheric Liquid Glass Showcase](介绍图片/多天象效果展示.jpg)
+
 ---
 
 ## Key Features
@@ -69,6 +75,9 @@ open /Applications/WeatherBar.app
 ├── README.md                      # Chinese README
 ├── README.en.md                   # English README
 ├── 更新总目录.md                  # Master changelog index
+├── 介绍图片/                      # README showcase & preview images
+│   ├── 项目主界面预览.jpg
+│   └── 多天象效果展示.jpg
 └── 版本发布/                      # Versioned release archive (source, installers & notes per version)
     ├── v1.0.0/                    # v1.0.0 source, installer & release notes
     ├── v1.1.0/                    # v1.1.0 source, arm64/x86_64 installers & release notes
