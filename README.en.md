@@ -41,12 +41,15 @@ Download the build matching your Mac architecture (`arm64` or `x86_64`) from [Gi
 
 ## Build & Package from Source
 
+Enter the target version directory (e.g., `v1.2.0`) and run the build script:
+
 ```bash
+cd 版本发布/v1.2.0
 chmod +x Scripts/build_app.sh
 ./Scripts/build_app.sh
 ```
 
-This generates separate `arm64` and `x86_64` `.zip`, `.dmg`, and `.pkg` installers under `build/`, plus `build/WeatherBar.app` for your host architecture. To install locally:
+This generates separate `arm64` and `x86_64` `.zip`, `.dmg`, and `.pkg` installers inside that version directory, plus `build/WeatherBar.app` for your host architecture. To install locally:
 
 ```bash
 ditto build/WeatherBar.app /Applications/WeatherBar.app
@@ -59,18 +62,19 @@ open /Applications/WeatherBar.app
 
 ```text
 ├── LICENSE                        # MIT License
-├── Package.swift                  # SwiftPM manifest
 ├── README.md                      # Chinese README
 ├── README.en.md                   # English README
 ├── 更新总目录.md                  # Master changelog index
-├── 版本发布/                      # Versioned release archive (installers & release notes)
-│   ├── v1.0.0/                    # v1.0.0 archive & release notes
-│   ├── v1.1.0/                    # v1.1.0 arm64/x86_64 installers & release notes
-│   └── v1.2.0/                    # v1.2.0 arm64/x86_64 installers & release notes
-├── Resources/Info.plist           # Bundle & location permission metadata
-├── Scripts/build_app.sh           # Release build, .app bundle & ad-hoc codesign script
-├── Sources/WeatherBar/            # Swift source code
-└── Tests/WeatherBarTests/         # Unit tests for JSON decoding & weather code mapping
+└── 版本发布/                      # Versioned release archive (source, installers & notes per version)
+    ├── v1.0.0/                    # v1.0.0 source, installer & release notes
+    ├── v1.1.0/                    # v1.1.0 source, arm64/x86_64 installers & release notes
+    └── v1.2.0/                    # v1.2.0 source, arm64/x86_64 installers & release notes
+        ├── Package.swift          # SwiftPM manifest
+        ├── Resources/Info.plist   # Bundle & location permission metadata
+        ├── Scripts/build_app.sh   # Release build, .app bundle & ad-hoc codesign script
+        ├── Sources/WeatherBar/    # Swift source code
+        ├── Tests/WeatherBarTests/ # Unit tests
+        └── 更新日志.md            # Version release notes
 ```
 
 ---

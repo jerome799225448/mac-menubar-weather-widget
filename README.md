@@ -41,12 +41,15 @@
 
 ## 本地编译与打包
 
+进入对应版本目录（以最新 `v1.2.0` 为例）执行打包脚本：
+
 ```bash
+cd 版本发布/v1.2.0
 chmod +x Scripts/build_app.sh
 ./Scripts/build_app.sh
 ```
 
-脚本会在 `build/` 下分别生成 `arm64` 与 `x86_64` 各自独立的 `.zip`、`.dmg` 与 `.pkg` 一键安装包，并在 `build/WeatherBar.app` 保留当前本机架构版本；直接安装到本地应用程序目录可执行：
+脚本会在当前版本目录下生成 `arm64` 与 `x86_64` 各自独立的 `.zip`、`.dmg` 与 `.pkg` 一键安装包，并在 `build/WeatherBar.app` 保留本机架构版本；直接安装到本地应用程序目录可执行：
 
 ```bash
 ditto build/WeatherBar.app /Applications/WeatherBar.app
@@ -59,18 +62,19 @@ open /Applications/WeatherBar.app
 
 ```text
 ├── LICENSE                        # MIT 开源协议
-├── Package.swift                  # SwiftPM 工程配置
 ├── README.md                      # 中文说明文档
 ├── README.en.md                   # 英文说明文档
 ├── 更新总目录.md                  # 所有版本的总更新目录索引
-├── 版本发布/                      # 版本归档目录（含各版本安装包与更新日志）
-│   ├── v1.0.0/                    # v1.0.0 安装包与更新日志
-│   ├── v1.1.0/                    # v1.1.0 arm64/x86_64 安装包与更新日志
-│   └── v1.2.0/                    # v1.2.0 arm64/x86_64 安装包与更新日志
-├── Resources/Info.plist           # 菜单栏隐藏 Dock 与定位权限配置
-├── Scripts/build_app.sh           # Release 编译、组装 .app 与本地签名脚本
-├── Sources/WeatherBar/            # 核心 Swift 源码
-└── Tests/WeatherBarTests/         # 数据解析与天气码映射单元测试
+└── 版本发布/                      # 版本归档目录（各版本独立的源码、安装包与更新日志）
+    ├── v1.0.0/                    # v1.0.0 源码、安装包与更新日志
+    ├── v1.1.0/                    # v1.1.0 源码、arm64/x86_64 安装包与更新日志
+    └── v1.2.0/                    # v1.2.0 源码、arm64/x86_64 安装包与更新日志
+        ├── Package.swift          # SwiftPM 工程配置
+        ├── Resources/Info.plist   # 菜单栏隐藏 Dock 与定位权限配置
+        ├── Scripts/build_app.sh   # Release 编译、组装 .app 与本地签名脚本
+        ├── Sources/WeatherBar/    # 核心 Swift 源码
+        ├── Tests/WeatherBarTests/ # 数据解析与天气码映射单元测试
+        └── 更新日志.md            # 版本详细更新日志
 ```
 
 ---
