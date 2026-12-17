@@ -23,21 +23,30 @@
 
 ---
 
-## Requirements
+## Requirements & Installation
 
-- **OS**: macOS 15.0+ (verified on macOS 26.7.3 `x86_64`)
-- **Toolchain**: Swift 6.0+ (works with `CommandLineTools` only; full Xcode is not required)
+- **OS**: macOS 15.0+ (**Universal Binary**: native support for both **Apple Silicon `arm64`** and **Intel `x86_64`**)
+- **Toolchain**: Swift 6.0+ (required only when building from source; `CommandLineTools` is sufficient, full Xcode is not required)
+
+### Pre-built Installers (Recommended)
+
+Download from [GitHub Releases](https://github.com/jerome799225448/mac-menubar-weather-widget/releases):
+- **`.pkg` One-Click Installer**: Double-click to automatically install into `/Applications/WeatherBar.app`.
+- **`.dmg` Disk Image**: Open and drag `WeatherBar.app` into `Applications`.
+- **`.zip` Archive**: Extract and move `WeatherBar.app` to `/Applications`.
+
+> If macOS Gatekeeper warns about an unverified developer after downloading, run `xattr -cr /Applications/WeatherBar.app` to allow opening.
 
 ---
 
-## Build & Install
+## Build & Package from Source
 
 ```bash
 chmod +x Scripts/build_app.sh
 ./Scripts/build_app.sh
 ```
 
-Install into `/Applications` and launch:
+This builds the Universal Binary `.app` along with `.zip`, `.dmg`, and `.pkg` installers under `build/`. To install locally:
 
 ```bash
 ditto build/WeatherBar.app /Applications/WeatherBar.app
@@ -55,8 +64,10 @@ open /Applications/WeatherBar.app
 ├── README.en.md                   # English README
 ├── 更新总目录.md                  # Master changelog index
 ├── 版本发布/                      # Versioned release archive
-│   └── v1.0.0/
-│       └── 更新日志.md            # v1.0.0 release notes
+│   ├── v1.0.0/
+│   │   └── 更新日志.md            # v1.0.0 release notes
+│   └── v1.1.0/
+│       └── 更新日志.md            # v1.1.0 release notes
 ├── Resources/Info.plist           # Bundle & location permission metadata
 ├── Scripts/build_app.sh           # Release build, .app bundle & ad-hoc codesign script
 ├── Sources/WeatherBar/            # Swift source code

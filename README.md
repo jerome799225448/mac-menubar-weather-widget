@@ -23,21 +23,30 @@
 
 ---
 
-## 环境要求
+## 环境要求与安装方式
 
-- **系统**：macOS 15.0+（已在 macOS 26.7.3 `x86_64` 真机验证通过）
-- **工具链**：Swift 6.0+（仅需系统自带 `CommandLineTools`，无需安装完整 Xcode）
+- **系统**：macOS 15.0+（通用双架构 Universal Binary，同时原生支持 **Apple Silicon `arm64`** 与 **Intel `x86_64`**）
+- **工具链**：Swift 6.0+（仅源码编译时需要系统 `CommandLineTools`，无需安装完整 Xcode）
+
+### 直接下载安装（推荐）
+
+前往 [GitHub Releases](https://github.com/jerome799225448/mac-menubar-weather-widget/releases) 下载对应安装包：
+- **`.pkg` 一键安装包**：双击按引导完成即可自动安装到 `/Applications/WeatherBar.app`。
+- **`.dmg` 磁盘映像**：双击打开后将 `WeatherBar.app` 拖入右侧 `Applications` 文件夹。
+- **`.zip` 压缩包**：解压后将 `WeatherBar.app` 移入 `应用程序`。
+
+> 若从网络下载后系统提示“无法验证开发者”，可执行 `xattr -cr /Applications/WeatherBar.app` 后正常打开。
 
 ---
 
-## 编译与安装
+## 本地编译与打包
 
 ```bash
 chmod +x Scripts/build_app.sh
 ./Scripts/build_app.sh
 ```
 
-安装到应用程序目录并启动：
+脚本会在 `build/` 下一次性生成通用双架构 `.app`、`.zip`、`.dmg` 与 `.pkg` 一键安装包；直接安装到本地应用程序目录可执行：
 
 ```bash
 ditto build/WeatherBar.app /Applications/WeatherBar.app
@@ -55,8 +64,10 @@ open /Applications/WeatherBar.app
 ├── README.en.md                   # 英文说明文档
 ├── 更新总目录.md                  # 所有版本的总更新目录索引
 ├── 版本发布/                      # 版本归档目录
-│   └── v1.0.0/
-│       └── 更新日志.md            # v1.0.0 版本详细更新日志
+│   ├── v1.0.0/
+│   │   └── 更新日志.md            # v1.0.0 版本详细更新日志
+│   └── v1.1.0/
+│       └── 更新日志.md            # v1.1.0 版本详细更新日志
 ├── Resources/Info.plist           # 菜单栏隐藏 Dock 与定位权限配置
 ├── Scripts/build_app.sh           # Release 编译、组装 .app 与本地签名脚本
 ├── Sources/WeatherBar/            # 核心 Swift 源码
