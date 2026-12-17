@@ -1,51 +1,81 @@
-# 云檐天气 · WeatherEave
+# 云檐天气mac菜单栏组件（mac-menubar-weather-widget）
 
-> 屏檐之上，晴雨一目了然。  
-> **WeatherEave** — 零第三方依赖的原生 macOS 菜单栏实时天气工具（Swift / SwiftUI + AppKit）。
+[English](README.en.md) | [更新总目录](更新总目录.md) | [MIT 开源协议](LICENSE)
+
+> 零第三方依赖的原生 Swift macOS 菜单栏实时天气组件，轻量常驻顶部状态栏，支持彩色动态天气图标、实况与体感温度对比展示。
+
+---
 
 ## 核心特性
 
-- **菜单栏常驻展示**：彩色动态天气图标 + 大号实况气温 + 冷暖双色「体感温度」徽章，一眼区分真实气温与体感差异。
+- **菜单栏彩色动态展示**：
+  - 彩色动态天气图标（晴天自转、云朵轻飘、雨雪轻落、雷电呼吸），适配浅色与深色菜单栏。
+  - **实况气温 + 体感温度对比**：大号粗体实时气温搭配冷暖双色「体感」胶囊徽章，一眼区分真实气温与体感差异。
 - **双数据源自由切换**：
-  - 默认集成 **Open-Meteo**（免注册、免 API Key、开箱即用）。
-  - 支持在设置中切换为 **和风天气（QWeather API v7）**（支持自定义 API Key 与专属 API Host）。
-- **智能定位与手动兜底**：
+  - 默认集成 **Open-Meteo**（完全免费、免注册、免 API Key、开箱即用）。
+  - 支持在设置中切换为 **和风天气（QWeather API v7）**（支持填入个人 API Key 与专属 API Host）。
+- **自动定位 + 手动兜底**：
   - 优先使用系统 `CoreLocation` 自动定位与中文地名解析。
-  - 当台式机/无 Wi-Fi 环境定位超时或不可用时，自动降级为网络 IP 定位兜底，并支持随时手动搜索切换任意城市。
-- **实时追踪天气变化**：支持后台每 10 分钟定时刷新、系统休眠唤醒自动刷新、打开弹窗按需静默刷新与手动一键刷新。
-- **完整天气面板**：实时气温、体感温差、相对湿度、风速、未来 24 小时逐小时预报、未来 7 天预报（固定摄氏度 ℃，纯中文极简界面）。
-- **原生轻量体验**：隐藏 Dock 图标（`LSUIElement`），支持一键开关「开机自启」（`SMAppService`）。
+  - 当台式机或无 Wi-Fi 环境定位不可用/超时时，自动降级为国内直连网络 IP 定位兜底，并支持随时手动搜索切换任意城市。
+- **实时同步天气变化**：后台每 10 分钟自动静默刷新、系统休眠唤醒自动刷新、点开弹窗按需刷新及手动一键刷新。
+- **完整天气弹窗**：实况温度、体感温差、相对湿度、风速、未来 24 小时逐小时预报、未来 7 天预报（固定摄氏度 ℃，纯中文极简界面）。
+- **原生轻量设计**：隐藏 Dock 图标（`LSUIElement`），支持一键开关「开机自动启动」（`SMAppService`）。
+
+---
 
 ## 环境要求
 
-- macOS 15.0+（已在 macOS 26.7.3 x86_64 实测通过）
-- Swift 6.0+（仅需系统 `CommandLineTools`，无需安装完整 Xcode）
+- **系统**：macOS 15.0+（已在 macOS 26.7.3 `x86_64` 真机验证通过）
+- **工具链**：Swift 6.0+（仅需系统自带 `CommandLineTools`，无需安装完整 Xcode）
 
-## 编译与打包
+---
+
+## 编译与安装
 
 ```bash
 chmod +x Scripts/build_app.sh
 ./Scripts/build_app.sh
 ```
 
-打包完成后会生成 `build/WeatherBar.app`，可直接拖入 `/Applications` 使用：
+安装到应用程序目录并启动：
 
 ```bash
 ditto build/WeatherBar.app /Applications/WeatherBar.app
 open /Applications/WeatherBar.app
 ```
 
-## 目录结构
+---
+
+## 仓库目录结构
 
 ```text
-├── Package.swift                 # SwiftPM 工程配置
-├── Resources/Info.plist          # 菜单栏隐藏 Dock 与定位权限配置
-├── Scripts/build_app.sh          # Release 编译、组装 .app 与本地签名脚本
-├── Sources/WeatherBar/
-│   ├── WeatherBarApp.swift       # AppKit 状态栏宿主与弹窗入口
-│   ├── Models/                   # 标准化天气与配置模型
-│   ├── Services/                 # 双数据源、定位兜底、开机自启服务
-│   ├── ViewModels/               # 刷新调度与持久化状态管理
-│   └── Views/                    # 彩色动态图标、菜单栏标签与弹窗设置界面
-└── Tests/WeatherBarTests/        # JSON 解析与天气码映射单元测试
+├── LICENSE                        # MIT 开源协议
+├── Package.swift                  # SwiftPM 工程配置
+├── README.md                      # 中文说明文档
+├── README.en.md                   # 英文说明文档
+├── 更新总目录.md                  # 所有版本的总更新目录索引
+├── 版本发布/                      # 版本归档目录
+│   └── v1.0.0/
+│       └── 更新日志.md            # v1.0.0 版本详细更新日志
+├── Resources/Info.plist           # 菜单栏隐藏 Dock 与定位权限配置
+├── Scripts/build_app.sh           # Release 编译、组装 .app 与本地签名脚本
+├── Sources/WeatherBar/            # 核心 Swift 源码
+└── Tests/WeatherBarTests/         # 数据解析与天气码映射单元测试
 ```
+
+---
+
+## 版本与更新记录
+
+所有历史版本的变更日志均归档在 [`版本发布/`](版本发布) 文件夹中，总索引请查看：[**更新总目录**](更新总目录.md)。
+
+---
+
+## 开源协议
+
+本项目基于 [MIT License](LICENSE) 完全开源，欢迎自由使用、修改与分发。
+
+## 贡献者
+
+- **[@jerome799225448](https://github.com/jerome799225448)** — 项目发起人、需求设计与真机验收
+- **Antigravity（Google DeepMind）** — 协同架构设计、Swift 原生实现与文档编写

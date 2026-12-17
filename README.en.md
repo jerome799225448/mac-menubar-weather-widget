@@ -1,0 +1,81 @@
+# mac-menubar-weather-widget（云檐天气mac菜单栏组件）
+
+[简体中文](README.md) | [Changelog Index](更新总目录.md) | [MIT License](LICENSE)
+
+> A zero-dependency native Swift macOS menu bar weather widget featuring animated colorful weather icons, real-time updates, and side-by-side actual vs. feels-like temperature display.
+
+---
+
+## Key Features
+
+- **Colorful & Animated Menu Bar Display**:
+  - Animated multicolor SF Symbols weather icons (rotating sun, drifting clouds, falling rain/snow, pulsing thunder), tuned for both light and dark menu bars.
+  - **Actual vs. Feels-Like Contrast**: Bold actual temperature paired with a color-coded "体感 (Feels-Like)" badge so you can distinguish them at a glance.
+- **Dual Weather Data Sources**:
+  - **Open-Meteo** by default (free, zero registration, no API key required).
+  - Optional **QWeather (和风天气 API v7)** support with configurable API Key and custom API Host.
+- **Smart Location with Automatic Fallback**:
+  - Uses `CoreLocation` with reverse geocoding first.
+  - Automatically falls back to IP-based city detection when hardware Wi-Fi location is unavailable or times out, plus manual city search fallback anytime.
+- **Real-Time Weather Sync**: Automatic background refresh every 10 minutes, automatic refresh on system wake, on-demand refresh when opening the popover, and manual refresh button.
+- **Detailed Popover Panel**: Current temperature, feels-like difference, relative humidity, wind speed, 24-hour hourly forecast, and 7-day forecast.
+- **Lightweight & Native**: Runs strictly in the menu bar (`LSUIElement = true`) with one-click Launch at Login (`SMAppService`).
+
+---
+
+## Requirements
+
+- **OS**: macOS 15.0+ (verified on macOS 26.7.3 `x86_64`)
+- **Toolchain**: Swift 6.0+ (works with `CommandLineTools` only; full Xcode is not required)
+
+---
+
+## Build & Install
+
+```bash
+chmod +x Scripts/build_app.sh
+./Scripts/build_app.sh
+```
+
+Install into `/Applications` and launch:
+
+```bash
+ditto build/WeatherBar.app /Applications/WeatherBar.app
+open /Applications/WeatherBar.app
+```
+
+---
+
+## Repository Structure
+
+```text
+├── LICENSE                        # MIT License
+├── Package.swift                  # SwiftPM manifest
+├── README.md                      # Chinese README
+├── README.en.md                   # English README
+├── 更新总目录.md                  # Master changelog index
+├── 版本发布/                      # Versioned release archive
+│   └── v1.0.0/
+│       └── 更新日志.md            # v1.0.0 release notes
+├── Resources/Info.plist           # Bundle & location permission metadata
+├── Scripts/build_app.sh           # Release build, .app bundle & ad-hoc codesign script
+├── Sources/WeatherBar/            # Swift source code
+└── Tests/WeatherBarTests/         # Unit tests for JSON decoding & weather code mapping
+```
+
+---
+
+## Releases & Changelog
+
+Versioned release notes are stored under [`版本发布/`](版本发布). See [**更新总目录**](更新总目录.md) for the full version index.
+
+---
+
+## License
+
+This project is fully open-sourced under the [MIT License](LICENSE).
+
+## Contributors
+
+- **[@jerome799225448](https://github.com/jerome799225448)** — Creator, Product Direction & Verification
+- **Antigravity (Google DeepMind)** — Co-author, Native Swift Architecture & Implementation
