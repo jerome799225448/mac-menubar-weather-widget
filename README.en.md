@@ -1,16 +1,20 @@
 # mac-menubar-weather-widget（云檐天气mac菜单栏组件）
 
-[简体中文](README.md) | [Changelog Index](更新总目录.md) | [MIT License](LICENSE)
+[简体中文](README.md) | [Changelog Index](更新总目录.md) | [MIT License](LICENSE)  
+**Contributors**: [@jerome799225448](https://github.com/jerome799225448) · **Antigravity (Google DeepMind)**
 
-> A zero-dependency native Swift macOS menu bar weather widget featuring animated colorful weather icons, real-time updates, and side-by-side actual vs. feels-like temperature display.
+> A zero-dependency native Swift macOS menu bar weather widget crafted in macOS 26 Liquid Glass style with dynamic sky backgrounds, high-contrast native SF Symbols, actual vs. feels-like temperature comparison, and sunrise/sunset arc cards.
 
 ---
 
 ## Key Features
 
-- **Colorful & Animated Menu Bar Display**:
-  - Animated multicolor SF Symbols weather icons (rotating sun, drifting clouds, falling rain/snow, pulsing thunder), tuned for both light and dark menu bars.
+- **High-Contrast Menu Bar Display**:
+  - Uses native SF Symbols consistent with Apple Weather, tuned with high-contrast colors for bright/white displays and dark mode alike.
   - **Actual vs. Feels-Like Contrast**: Bold actual temperature paired with a color-coded "体感 (Feels-Like)" badge so you can distinguish them at a glance.
+- **macOS 26 Liquid Glass & Dynamic Sky Engine**:
+  - 10 batched `Canvas` atmospheric animations (clear day, starry night, clouds, overcast, fog, drizzle, heavy rain, thunderstorm lightning, snow) that automatically pause when the popover closes.
+  - Split top cards (compact current metrics on the left, sinusoidal sunrise/sunset trajectory on the right) plus hourly forecast and 7-day temperature range bars.
 - **Dual Weather Data Sources**:
   - **Open-Meteo** by default (free, zero registration, no API key required).
   - Optional **QWeather (和风天气 API v7)** support with configurable API Key and custom API Host.
@@ -41,10 +45,10 @@ Download the build matching your Mac architecture (`arm64` or `x86_64`) from [Gi
 
 ## Build & Package from Source
 
-Enter the target version directory (e.g., `v1.2.0`) and run the build script:
+Enter the target version directory (e.g., `v1.3.0`) and run the build script:
 
 ```bash
-cd 版本发布/v1.2.0
+cd 版本发布/v1.3.0
 chmod +x Scripts/build_app.sh
 ./Scripts/build_app.sh
 ```
@@ -68,7 +72,8 @@ open /Applications/WeatherBar.app
 └── 版本发布/                      # Versioned release archive (source, installers & notes per version)
     ├── v1.0.0/                    # v1.0.0 source, installer & release notes
     ├── v1.1.0/                    # v1.1.0 source, arm64/x86_64 installers & release notes
-    └── v1.2.0/                    # v1.2.0 source, arm64/x86_64 installers & release notes
+    ├── v1.2.0/                    # v1.2.0 source, arm64/x86_64 installers & release notes
+    └── v1.3.0/                    # v1.3.0 source, arm64/x86_64 installers & release notes
         ├── Package.swift          # SwiftPM manifest
         ├── Resources/Info.plist   # Bundle & location permission metadata
         ├── Scripts/build_app.sh   # Release build, .app bundle & ad-hoc codesign script
