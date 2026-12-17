@@ -63,13 +63,10 @@ open /Applications/WeatherBar.app
 ├── README.md                      # Chinese README
 ├── README.en.md                   # English README
 ├── 更新总目录.md                  # Master changelog index
-├── 版本发布/                      # Versioned release archive
-│   ├── v1.0.0/
-│   │   └── 更新日志.md            # v1.0.0 release notes
-│   ├── v1.1.0/
-│   │   └── 更新日志.md            # v1.1.0 release notes
-│   └── v1.2.0/
-│       └── 更新日志.md            # v1.2.0 release notes
+├── 版本发布/                      # Versioned release archive (installers & release notes)
+│   ├── v1.0.0/                    # v1.0.0 archive & release notes
+│   ├── v1.1.0/                    # v1.1.0 arm64/x86_64 installers & release notes
+│   └── v1.2.0/                    # v1.2.0 arm64/x86_64 installers & release notes
 ├── Resources/Info.plist           # Bundle & location permission metadata
 ├── Scripts/build_app.sh           # Release build, .app bundle & ad-hoc codesign script
 ├── Sources/WeatherBar/            # Swift source code
