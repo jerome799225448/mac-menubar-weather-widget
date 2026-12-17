@@ -25,12 +25,12 @@
 
 ## 环境要求与安装方式
 
-- **系统**：macOS 15.0+（通用双架构 Universal Binary，同时原生支持 **Apple Silicon `arm64`** 与 **Intel `x86_64`**）
+- **系统**：macOS 15.0+（分别提供 **Apple Silicon `arm64`** 与 **Intel `x86_64`** 独立原生安装包）
 - **工具链**：Swift 6.0+（仅源码编译时需要系统 `CommandLineTools`，无需安装完整 Xcode）
 
 ### 直接下载安装（推荐）
 
-前往 [GitHub Releases](https://github.com/jerome799225448/mac-menubar-weather-widget/releases) 下载对应安装包：
+前往 [GitHub Releases](https://github.com/jerome799225448/mac-menubar-weather-widget/releases) 按你的 Mac 芯片架构（`arm64` 或 `x86_64`）选择对应安装包：
 - **`.pkg` 一键安装包**：双击按引导完成即可自动安装到 `/Applications/WeatherBar.app`。
 - **`.dmg` 磁盘映像**：双击打开后将 `WeatherBar.app` 拖入右侧 `Applications` 文件夹。
 - **`.zip` 压缩包**：解压后将 `WeatherBar.app` 移入 `应用程序`。
@@ -46,7 +46,7 @@ chmod +x Scripts/build_app.sh
 ./Scripts/build_app.sh
 ```
 
-脚本会在 `build/` 下一次性生成通用双架构 `.app`、`.zip`、`.dmg` 与 `.pkg` 一键安装包；直接安装到本地应用程序目录可执行：
+脚本会在 `build/` 下分别生成 `arm64` 与 `x86_64` 各自独立的 `.zip`、`.dmg` 与 `.pkg` 一键安装包，并在 `build/WeatherBar.app` 保留当前本机架构版本；直接安装到本地应用程序目录可执行：
 
 ```bash
 ditto build/WeatherBar.app /Applications/WeatherBar.app

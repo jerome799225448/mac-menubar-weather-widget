@@ -25,12 +25,12 @@
 
 ## Requirements & Installation
 
-- **OS**: macOS 15.0+ (**Universal Binary**: native support for both **Apple Silicon `arm64`** and **Intel `x86_64`**)
+- **OS**: macOS 15.0+ (separate native builds for **Apple Silicon `arm64`** and **Intel `x86_64`**)
 - **Toolchain**: Swift 6.0+ (required only when building from source; `CommandLineTools` is sufficient, full Xcode is not required)
 
 ### Pre-built Installers (Recommended)
 
-Download from [GitHub Releases](https://github.com/jerome799225448/mac-menubar-weather-widget/releases):
+Download the build matching your Mac architecture (`arm64` or `x86_64`) from [GitHub Releases](https://github.com/jerome799225448/mac-menubar-weather-widget/releases):
 - **`.pkg` One-Click Installer**: Double-click to automatically install into `/Applications/WeatherBar.app`.
 - **`.dmg` Disk Image**: Open and drag `WeatherBar.app` into `Applications`.
 - **`.zip` Archive**: Extract and move `WeatherBar.app` to `/Applications`.
@@ -46,7 +46,7 @@ chmod +x Scripts/build_app.sh
 ./Scripts/build_app.sh
 ```
 
-This builds the Universal Binary `.app` along with `.zip`, `.dmg`, and `.pkg` installers under `build/`. To install locally:
+This generates separate `arm64` and `x86_64` `.zip`, `.dmg`, and `.pkg` installers under `build/`, plus `build/WeatherBar.app` for your host architecture. To install locally:
 
 ```bash
 ditto build/WeatherBar.app /Applications/WeatherBar.app
