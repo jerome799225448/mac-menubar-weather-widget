@@ -66,8 +66,10 @@ open /Applications/WeatherBar.app
 ├── 版本发布/                      # 版本归档目录
 │   ├── v1.0.0/
 │   │   └── 更新日志.md            # v1.0.0 版本详细更新日志
-│   └── v1.1.0/
-│       └── 更新日志.md            # v1.1.0 版本详细更新日志
+│   ├── v1.1.0/
+│   │   └── 更新日志.md            # v1.1.0 版本详细更新日志
+│   └── v1.2.0/
+│       └── 更新日志.md            # v1.2.0 版本详细更新日志
 ├── Resources/Info.plist           # 菜单栏隐藏 Dock 与定位权限配置
 ├── Scripts/build_app.sh           # Release 编译、组装 .app 与本地签名脚本
 ├── Sources/WeatherBar/            # 核心 Swift 源码

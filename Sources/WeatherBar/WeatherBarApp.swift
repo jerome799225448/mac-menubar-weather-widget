@@ -14,7 +14,7 @@ struct WeatherBarApp: App {
 
 /// 负责挂载支持彩色与动态 SwiftUI 视图的菜单栏状态项及弹窗
 @MainActor
-final class 应用代理: NSObject, NSApplicationDelegate {
+final class 应用代理: NSObject, NSApplicationDelegate, NSPopoverDelegate {
     private let 模型 = 天气视图模型()
     private var 状态栏项: NSStatusItem?
     private var 弹窗: NSPopover?
@@ -27,6 +27,8 @@ final class 应用代理: NSObject, NSApplicationDelegate {
         let popover = NSPopover()
         popover.behavior = .transient
         popover.animates = true
+        popover.appearance = NSAppearance(named: .darkAqua)
+        popover.delegate = self
         popover.contentViewController = 弹窗Controller
         self.弹窗 = popover
 
@@ -66,6 +68,14 @@ final class 应用代理: NSObject, NSApplicationDelegate {
             popover.show(relativeTo: 按钮.bounds, of: 按钮, preferredEdge: .minY)
             模型.弹窗已打开()
         }
+    }
+
+    func popoverWillShow(_ notification: Notification) {
+        模型.弹窗显示中 = true
+    }
+
+    func popoverDidClose(_ notification: Notification) {
+        模型.弹窗显示中 = false
     }
 }
 

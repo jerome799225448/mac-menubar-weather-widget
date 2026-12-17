@@ -9,7 +9,7 @@ struct OpenMeteo数据源: 天气数据源协议 {
             URLQueryItem(name: "longitude", value: String(经度)),
             URLQueryItem(name: "current", value: "temperature_2m,apparent_temperature,relative_humidity_2m,wind_speed_10m,weather_code,is_day"),
             URLQueryItem(name: "hourly", value: "temperature_2m,weather_code,is_day"),
-            URLQueryItem(name: "daily", value: "weather_code,temperature_2m_max,temperature_2m_min"),
+            URLQueryItem(name: "daily", value: "weather_code,temperature_2m_max,temperature_2m_min,sunrise,sunset"),
             URLQueryItem(name: "timezone", value: "auto"),
             URLQueryItem(name: "forecast_days", value: "7")
         ]
@@ -49,6 +49,8 @@ struct OpenMeteo数据源: 天气数据源协议 {
         let 当前状态 = 映射WMO天气(代码: 响应.current.weatherCode, 是否白天: 响应.current.isDay == 1)
         let 逐小时 = 提取未来逐小时(hourly: 响应.hourly, 当前时间: 当前时间)
         let 每日 = 提取每日预报(daily: 响应.daily, 基准日期: 当前时间)
+        let 日出 = 解析太阳时间(响应.daily.sunrise?.first)
+        let 日落 = 解析太阳时间(响应.daily.sunset?.first)
 
         return 天气信息(
             城市名称: 城市名,
@@ -61,7 +63,9 @@ struct OpenMeteo数据源: 天气数据源协议 {
             图标名称: 当前状态.图标,
             逐小时预报: 逐小时,
             每日预报: 每日,
-            数据源: .openMeteo
+            数据源: .openMeteo,
+            日出时间: 日出,
+            日落时间: 日落
         )
     }
 
@@ -148,6 +152,14 @@ struct OpenMeteo数据源: 天气数据源协议 {
         return 结果
     }
 
+    private static func 解析太阳时间(_ 字符串: String?) -> Date? {
+        guard let 字符串, !字符串.isEmpty else { return nil }
+        let 格式 = DateFormatter()
+        格式.locale = Locale(identifier: "en_US_POSIX")
+        格式.dateFormat = "yyyy-MM-dd'T'HH:mm"
+        return 格式.date(from: 字符串)
+    }
+
     private static func 提取每日预报(daily: OpenMeteo预报响应.Daily, 基准日期: Date) -> [每日预报项] {
         let 总数 = min(
             daily.time.count,
@@ -210,12 +222,16 @@ private struct OpenMeteo预报响应: Decodable {
         let weatherCode: [Int]
         let temperature2mMax: [Double]
         let temperature2mMin: [Double]
+        let sunrise: [String]?
+        let sunset: [String]?
 
         enum CodingKeys: String, CodingKey {
             case time
             case weatherCode = "weather_code"
             case temperature2mMax = "temperature_2m_max"
             case temperature2mMin = "temperature_2m_min"
+            case sunrise
+            case sunset
         }
     }
 

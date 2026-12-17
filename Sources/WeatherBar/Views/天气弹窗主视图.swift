@@ -1,22 +1,34 @@
 import AppKit
 import SwiftUI
 
-/// 点击菜单栏后展开的主弹窗容器
+/// 点击菜单栏后展开的主弹窗容器（动态大气天象背景 + macOS 26 拟真毛玻璃卡片）
 struct 天气弹窗主视图: View {
     @Bindable var 模型: 天气视图模型
     @State private var 显示设置页: Bool = false
 
+    private var 当前天象: 天象场景 {
+        guard let 天气 = 模型.当前天气 else {
+            return .多云夜晚
+        }
+        return 天象场景.解析(图标名称: 天气.图标名称, 描述: 天气.天气描述)
+    }
+
     var body: some View {
-        Group {
-            if 显示设置页 {
-                设置与城市视图(模型: 模型) {
-                    显示设置页 = false
+        ZStack {
+            动态天象背景视图(场景: 当前天象, 正在显示: 模型.弹窗显示中)
+
+            Group {
+                if 显示设置页 {
+                    设置与城市视图(模型: 模型) {
+                        显示设置页 = false
+                    }
+                } else {
+                    天气详情视图
                 }
-            } else {
-                天气详情视图
             }
         }
-        .frame(width: 350)
+        .frame(width: 360)
+        .preferredColorScheme(.dark)
     }
 
     private var 天气详情视图: some View {
@@ -29,7 +41,12 @@ struct 天气弹窗主视图: View {
 
             if let 天气 = 模型.当前天气 {
                 VStack(spacing: 12) {
-                    实况卡片(天气: 天气)
+                    HStack(spacing: 10) {
+                        实况卡片(天气: 天气)
+                        日出日落卡片视图(日出时间: 天气.日出时间, 日落时间: 天气.日落时间)
+                    }
+                    .fixedSize(horizontal: false, vertical: true)
+
                     逐小时区域(列表: 天气.逐小时预报)
                     每日预报区域(列表: 天气.每日预报)
                 }
@@ -38,15 +55,15 @@ struct 天气弹窗主视图: View {
                     ProgressView()
                     Text("正在获取天气数据...")
                         .font(.caption)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(.white.opacity(0.8))
                 }
                 .frame(maxWidth: .infinity)
-                .padding(.vertical, 40)
+                .padding(.vertical, 44)
+                .拟真玻璃卡片()
             } else {
                 空状态占位
             }
 
-            Divider()
             底部状态栏
         }
         .padding(14)
@@ -58,20 +75,21 @@ struct 天气弹窗主视图: View {
                 HStack(spacing: 6) {
                     Text(模型.当前天气?.城市名称 ?? 模型.配置.手动城市?.名称 ?? "定位中...")
                         .font(.headline)
+                        .foregroundStyle(.white)
                         .lineLimit(1)
 
                     Text(模型.配置.当前定位模式 == .自动定位 ? "自动定位" : "手动城市")
-                        .font(.caption2)
-                        .padding(.horizontal, 6)
+                        .font(.caption2.weight(.medium))
+                        .padding(.horizontal, 7)
                         .padding(.vertical, 2)
-                        .background(.quaternary, in: Capsule())
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(.white.opacity(0.9))
+                        .background(.white.opacity(0.16), in: Capsule())
                 }
 
                 if let 更新时间 = 模型.当前天气?.更新时间 {
                     Text("更新于 \(格式化时间(更新时间))")
                         .font(.caption2)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(.white.opacity(0.72))
                 }
             }
 
@@ -81,6 +99,7 @@ struct 天气弹窗主视图: View {
                 模型.触发刷新()
             } label: {
                 Image(systemName: "arrow.clockwise")
+                    .foregroundStyle(.white.opacity(0.9))
                     .symbolEffect(.pulse, isActive: 模型.正在加载)
             }
             .buttonStyle(.borderless)
@@ -91,6 +110,7 @@ struct 天气弹窗主视图: View {
                 显示设置页 = true
             } label: {
                 Image(systemName: "gearshape")
+                    .foregroundStyle(.white.opacity(0.9))
             }
             .buttonStyle(.borderless)
             .help("切换城市与数据源设置")
@@ -100,10 +120,11 @@ struct 天气弹窗主视图: View {
     private func 错误提示条(错误文本: String) -> some View {
         VStack(alignment: .leading, spacing: 6) {
             HStack(alignment: .top, spacing: 6) {
-                Image(systemName: "exclamationmark.circle.fill")
-                    .foregroundStyle(.orange)
+                Image(systemName: "exclamationmark.triangle.fill")
+                    .foregroundStyle(.yellow)
                 Text(错误文本)
                     .font(.caption)
+                    .foregroundStyle(.white)
                     .fixedSize(horizontal: false, vertical: true)
             }
 
@@ -127,153 +148,203 @@ struct 天气弹窗主视图: View {
                 }
             }
         }
-        .padding(8)
+        .padding(10)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .background(.orange.opacity(0.12), in: RoundedRectangle(cornerRadius: 8))
+        .拟真玻璃卡片(圆角: 12)
     }
 
     private func 实况卡片(天气: 天气信息) -> some View {
-        VStack(spacing: 12) {
-            HStack(alignment: .center) {
-                HStack(spacing: 12) {
-                    动态天气图标视图(图标名称: 天气.图标名称, 尺寸: 34)
-                        .frame(width: 42, height: 42)
+        VStack(alignment: .leading, spacing: 10) {
+            HStack(spacing: 8) {
+                动态天气图标视图(
+                    图标名称: 天气.图标名称,
+                    尺寸: 26,
+                    模式: .弹窗玻璃,
+                    开启动画: 模型.弹窗显示中
+                )
 
-                    VStack(alignment: .leading, spacing: 2) {
-                        HStack(alignment: .firstTextBaseline, spacing: 8) {
-                            Text("\(Int(天气.当前温度.rounded()))℃")
-                                .font(.system(size: 32, weight: .bold, design: .rounded))
-                                .monospacedDigit()
+                VStack(alignment: .leading, spacing: 1) {
+                    Text("\(Int(天气.当前温度.rounded()))℃")
+                        .font(.system(size: 25, weight: .semibold, design: .rounded))
+                        .monospacedDigit()
+                        .foregroundStyle(.white)
 
-                            HStack(spacing: 3) {
-                                Text("体感")
-                                    .font(.caption2)
-                                Text("\(Int(天气.体感温度.rounded()))℃")
-                                    .font(.caption.weight(.semibold))
-                                    .monospacedDigit()
-                            }
-                            .padding(.horizontal, 7)
-                            .padding(.vertical, 3)
-                            .foregroundStyle(.blue)
-                            .background(.blue.opacity(0.12), in: Capsule())
-                        }
-                        Text(天气.天气描述)
-                            .font(.subheadline)
-                            .foregroundStyle(.secondary)
-                    }
+                    Text(天气.天气描述)
+                        .font(.caption.weight(.medium))
+                        .foregroundStyle(.white.opacity(0.84))
+                        .lineLimit(1)
                 }
-                Spacer()
+                Spacer(minLength: 0)
             }
 
-            HStack(spacing: 0) {
-                指标格子(标题: "体感温差", 数值: 格式化温差(实况: 天气.当前温度, 体感: 天气.体感温度))
-                Divider().frame(height: 24)
-                指标格子(标题: "相对湿度", 数值: "\(天气.相对湿度)%")
-                Divider().frame(height: 24)
-                指标格子(标题: "风速", 数值: String(format: "%.0f km/h", 天气.风速))
+            Spacer(minLength: 2)
+
+            Divider().overlay(.white.opacity(0.18))
+
+            HStack(spacing: 3) {
+                紧凑指标(标题: "体感温度", 数值: "\(Int(天气.体感温度.rounded()))℃")
+                Divider().frame(height: 20).overlay(.white.opacity(0.16))
+                紧凑指标(标题: "湿度", 数值: "\(天气.相对湿度)%")
+                Divider().frame(height: 20).overlay(.white.opacity(0.16))
+                紧凑指标(标题: "风速", 数值: String(format: "%.0fkm/h", 天气.风速))
             }
         }
-        .padding(12)
-        .background(.quaternary.opacity(0.45), in: RoundedRectangle(cornerRadius: 10))
+        .padding(.vertical, 12)
+        .padding(.horizontal, 10)
+        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
+        .拟真玻璃卡片()
     }
 
-    private func 格式化温差(实况: Double, 体感: Double) -> String {
-        let 差 = Int((体感 - 实况).rounded())
-        if 差 == 0 { return "一致" }
-        return 差 > 0 ? "偏高 \(差)℃" : "偏低 \(abs(差))℃"
-    }
-
-    private func 指标格子(标题: String, 数值: String) -> some View {
-        VStack(spacing: 3) {
+    private func 紧凑指标(标题: String, 数值: String) -> some View {
+        VStack(spacing: 2) {
             Text(标题)
-                .font(.caption2)
-                .foregroundStyle(.secondary)
+                .font(.system(size: 9.5))
+                .foregroundStyle(.white.opacity(0.65))
+                .lineLimit(1)
+                .minimumScaleFactor(0.8)
             Text(数值)
-                .font(.subheadline.weight(.medium))
+                .font(.system(size: 11.5, weight: .semibold, design: .rounded))
                 .monospacedDigit()
+                .foregroundStyle(.white)
+                .lineLimit(1)
+                .minimumScaleFactor(0.75)
         }
         .frame(maxWidth: .infinity)
     }
 
     private func 逐小时区域(列表: [逐小时预报项]) -> some View {
-        VStack(alignment: .leading, spacing: 6) {
-            Text("逐小时预报")
+        VStack(alignment: .leading, spacing: 8) {
+            Label("逐小时天气预报", systemImage: "clock")
                 .font(.caption.weight(.medium))
-                .foregroundStyle(.secondary)
+                .foregroundStyle(.white.opacity(0.75))
 
             ScrollView(.horizontal, showsIndicators: false) {
                 HStack(spacing: 12) {
                     ForEach(列表) { 项 in
                         VStack(spacing: 6) {
                             Text(项.时间文本)
-                                .font(.caption2)
-                                .foregroundStyle(.secondary)
-                            Image(systemName: 项.图标名称)
-                                .font(.callout)
-                                .symbolRenderingMode(.multicolor)
-                                .frame(height: 18)
+                                .font(.caption2.weight(.medium))
+                                .foregroundStyle(.white.opacity(0.82))
+                            动态天气图标视图(
+                                图标名称: 项.图标名称,
+                                尺寸: 20,
+                                模式: .弹窗玻璃,
+                                开启动画: false
+                            )
                             Text("\(Int(项.温度.rounded()))°")
-                                .font(.caption.weight(.medium))
+                                .font(.callout.weight(.semibold))
                                 .monospacedDigit()
+                                .foregroundStyle(.white)
                         }
-                        .frame(width: 40)
+                        .frame(width: 42)
                     }
                 }
-                .padding(.vertical, 8)
+                .padding(.vertical, 6)
                 .padding(.horizontal, 4)
             }
             .fixedSize(horizontal: false, vertical: true)
-            .background(.quaternary.opacity(0.45), in: RoundedRectangle(cornerRadius: 10))
         }
+        .padding(12)
+        .拟真玻璃卡片()
     }
 
     private func 每日预报区域(列表: [每日预报项]) -> some View {
-        VStack(alignment: .leading, spacing: 6) {
-            Text("未来预报")
+        let 全程最低 = 列表.map(\.最低温).min() ?? 0
+        let 全程最高 = 列表.map(\.最高温).max() ?? 30
+        let 总跨度 = max(全程最高 - 全程最低, 1)
+
+        return VStack(alignment: .leading, spacing: 8) {
+            Label("未来天气预报", systemImage: "calendar")
                 .font(.caption.weight(.medium))
-                .foregroundStyle(.secondary)
+                .foregroundStyle(.white.opacity(0.75))
 
             VStack(spacing: 0) {
                 ForEach(Array(列表.enumerated()), id: \.element.id) { 索引, 项 in
                     HStack(spacing: 8) {
                         Text(项.日期文本)
-                            .font(.subheadline)
-                            .frame(width: 44, alignment: .leading)
+                            .font(.subheadline.weight(.medium))
+                            .foregroundStyle(.white)
+                            .frame(width: 40, alignment: .leading)
 
-                        Image(systemName: 项.图标名称)
-                            .symbolRenderingMode(.multicolor)
-                            .frame(width: 24)
+                        动态天气图标视图(
+                            图标名称: 项.图标名称,
+                            尺寸: 18,
+                            模式: .弹窗玻璃,
+                            开启动画: false
+                        )
+                        .frame(width: 24)
 
                         Text(项.天气描述)
                             .font(.caption)
-                            .foregroundStyle(.secondary)
+                            .foregroundStyle(.white.opacity(0.76))
+                            .frame(width: 48, alignment: .leading)
                             .lineLimit(1)
 
-                        Spacer()
-
-                        Text("\(Int(项.最低温.rounded()))° ~ \(Int(项.最高温.rounded()))°")
+                        Text("\(Int(项.最低温.rounded()))°")
                             .font(.subheadline.monospacedDigit())
+                            .foregroundStyle(.white.opacity(0.72))
+                            .frame(width: 30, alignment: .trailing)
+
+                        // Apple 天气风格温差范围条
+                        温度范围条(
+                            最低: 项.最低温,
+                            最高: 项.最高温,
+                            全局最低: 全程最低,
+                            总跨度: 总跨度
+                        )
+
+                        Text("\(Int(项.最高温.rounded()))°")
+                            .font(.subheadline.weight(.medium).monospacedDigit())
+                            .foregroundStyle(.white)
+                            .frame(width: 30, alignment: .trailing)
                     }
                     .padding(.vertical, 6)
-                    .padding(.horizontal, 10)
 
                     if 索引 < 列表.count - 1 {
-                        Divider().padding(.horizontal, 10)
+                        Divider().overlay(.white.opacity(0.14))
                     }
                 }
             }
-            .background(.quaternary.opacity(0.45), in: RoundedRectangle(cornerRadius: 10))
         }
+        .padding(12)
+        .拟真玻璃卡片()
+    }
+
+    private func 温度范围条(最低: Double, 最高: Double, 全局最低: Double, 总跨度: Double) -> some View {
+        let 起点比例 = max(0, min(1, (最低 - 全局最低) / 总跨度))
+        let 长度比例 = max(0.12, min(1 - 起点比例, (最高 - 最低) / 总跨度))
+
+        return GeometryReader { 几何 in
+            ZStack(alignment: .leading) {
+                Capsule()
+                    .fill(.white.opacity(0.16))
+                    .frame(height: 4)
+
+                Capsule()
+                    .fill(
+                        LinearGradient(
+                            colors: [
+                                Color(red: 0.35, green: 0.78, blue: 1.0),
+                                Color(red: 0.98, green: 0.76, blue: 0.25)
+                            ],
+                            startPoint: .leading,
+                            endPoint: .trailing
+                        )
+                    )
+                    .frame(width: 几何.size.width * 长度比例, height: 4)
+                    .offset(x: 几何.size.width * 起点比例)
+            }
+            .frame(maxHeight: .infinity, alignment: .center)
+        }
+        .frame(height: 14)
     }
 
     private var 空状态占位: some View {
         VStack(spacing: 10) {
-            Image(systemName: "cloud.sun")
-                .font(.largeTitle)
-                .foregroundStyle(.secondary)
+            动态天气图标视图(图标名称: "cloud.sun.fill", 尺寸: 44, 模式: .弹窗玻璃, 开启动画: true)
             Text("暂无天气数据")
                 .font(.subheadline)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(.white.opacity(0.85))
             HStack(spacing: 8) {
                 Button("重试获取") {
                     模型.触发刷新()
@@ -290,13 +361,14 @@ struct 天气弹窗主视图: View {
         }
         .frame(maxWidth: .infinity)
         .padding(.vertical, 32)
+        .拟真玻璃卡片()
     }
 
     private var 底部状态栏: some View {
         HStack {
             Text("数据源：\(模型.配置.当前数据源.显示名称)")
                 .font(.caption2)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(.white.opacity(0.72))
 
             Spacer()
 
@@ -305,8 +377,9 @@ struct 天气弹窗主视图: View {
             }
             .font(.caption)
             .buttonStyle(.borderless)
-            .foregroundStyle(.secondary)
+            .foregroundStyle(.white.opacity(0.8))
         }
+        .padding(.horizontal, 2)
     }
 
     private func 格式化时间(_ 日期: Date) -> String {

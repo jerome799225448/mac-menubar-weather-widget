@@ -13,6 +13,7 @@ final class 天气视图模型 {
     var 正在加载: Bool = false
     var 错误提示: String?
     var 开机自启已开启: Bool = false
+    var 弹窗显示中: Bool = false
 
     // 城市搜索状态
     var 搜索关键词: String = ""

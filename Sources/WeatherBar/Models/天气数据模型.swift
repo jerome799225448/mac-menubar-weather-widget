@@ -64,6 +64,38 @@ struct 天气信息: Equatable, Sendable {
     let 逐小时预报: [逐小时预报项]
     let 每日预报: [每日预报项]
     let 数据源: 数据源类型
+    let 日出时间: Date?
+    let 日落时间: Date?
+
+    init(
+        城市名称: String,
+        更新时间: Date,
+        当前温度: Double,
+        体感温度: Double,
+        相对湿度: Int,
+        风速: Double,
+        天气描述: String,
+        图标名称: String,
+        逐小时预报: [逐小时预报项],
+        每日预报: [每日预报项],
+        数据源: 数据源类型,
+        日出时间: Date? = nil,
+        日落时间: Date? = nil
+    ) {
+        self.城市名称 = 城市名称
+        self.更新时间 = 更新时间
+        self.当前温度 = 当前温度
+        self.体感温度 = 体感温度
+        self.相对湿度 = 相对湿度
+        self.风速 = 风速
+        self.天气描述 = 天气描述
+        self.图标名称 = 图标名称
+        self.逐小时预报 = 逐小时预报
+        self.每日预报 = 每日预报
+        self.数据源 = 数据源
+        self.日出时间 = 日出时间
+        self.日落时间 = 日落时间
+    }
 }
 
 /// 用户持久化配置

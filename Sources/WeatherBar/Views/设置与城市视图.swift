@@ -16,6 +16,7 @@ struct 设置与城市视图: View {
                     返回回调()
                 } label: {
                     Label("返回天气", systemImage: "chevron.left")
+                        .foregroundStyle(.white)
                 }
                 .buttonStyle(.borderless)
 
@@ -23,18 +24,23 @@ struct 设置与城市视图: View {
 
                 Text("设置与城市")
                     .font(.headline)
+                    .foregroundStyle(.white)
 
                 Spacer()
             }
 
-            Divider()
-
-            VStack(alignment: .leading, spacing: 14) {
+            VStack(alignment: .leading, spacing: 12) {
                 城市与定位区
-                Divider()
+                    .padding(12)
+                    .拟真玻璃卡片(圆角: 12)
+
                 数据源配置区
-                Divider()
+                    .padding(12)
+                    .拟真玻璃卡片(圆角: 12)
+
                 系统设置区
+                    .padding(12)
+                    .拟真玻璃卡片(圆角: 12)
             }
         }
         .padding(14)
@@ -48,6 +54,7 @@ struct 设置与城市视图: View {
         VStack(alignment: .leading, spacing: 8) {
             Text("城市与定位")
                 .font(.subheadline.weight(.semibold))
+                .foregroundStyle(.white)
 
             Button {
                 模型.切回自动定位()
@@ -55,16 +62,17 @@ struct 设置与城市视图: View {
             } label: {
                 HStack {
                     Image(systemName: "location.fill")
-                        .foregroundStyle(.blue)
+                        .foregroundStyle(Color(red: 0.45, green: 0.80, blue: 1.0))
                     Text("使用系统自动定位")
+                        .foregroundStyle(.white)
                     Spacer()
                     if 模型.配置.当前定位模式 == .自动定位 {
                         Image(systemName: "checkmark")
-                            .foregroundStyle(.blue)
+                            .foregroundStyle(Color(red: 0.45, green: 0.80, blue: 1.0))
                     }
                 }
                 .padding(8)
-                .background(.quaternary.opacity(0.45), in: RoundedRectangle(cornerRadius: 8))
+                .background(.white.opacity(0.12), in: RoundedRectangle(cornerRadius: 8))
             }
             .buttonStyle(.plain)
 
@@ -103,19 +111,20 @@ struct 设置与城市视图: View {
                                 VStack(alignment: .leading, spacing: 1) {
                                     Text(城市.名称)
                                         .font(.subheadline)
+                                        .foregroundStyle(.white)
                                     if !城市.副标题.isEmpty {
                                         Text(城市.副标题)
                                             .font(.caption2)
-                                            .foregroundStyle(.secondary)
+                                            .foregroundStyle(.white.opacity(0.72))
                                     }
                                 }
                                 Spacer()
                                 Image(systemName: "arrow.right.circle")
-                                    .foregroundStyle(.secondary)
+                                    .foregroundStyle(.white.opacity(0.75))
                             }
                             .padding(.vertical, 5)
                             .padding(.horizontal, 8)
-                            .background(.quaternary.opacity(0.35), in: RoundedRectangle(cornerRadius: 6))
+                            .background(.white.opacity(0.10), in: RoundedRectangle(cornerRadius: 6))
                         }
                         .buttonStyle(.plain)
                     }
@@ -128,6 +137,7 @@ struct 设置与城市视图: View {
         VStack(alignment: .leading, spacing: 8) {
             Text("天气数据源")
                 .font(.subheadline.weight(.semibold))
+                .foregroundStyle(.white)
 
             Picker("数据源", selection: Binding(
                 get: { 模型.配置.当前数据源 },
@@ -173,15 +183,17 @@ struct 设置与城市视图: View {
         VStack(alignment: .leading, spacing: 8) {
             Text("系统与刷新")
                 .font(.subheadline.weight(.semibold))
+                .foregroundStyle(.white)
 
             Toggle("开机自动启动", isOn: Binding(
                 get: { 模型.开机自启已开启 },
                 set: { 模型.切换开机自启($0) }
             ))
+            .foregroundStyle(.white)
 
             Text("后台每 10 分钟及系统唤醒时自动刷新天气，温度单位固定为摄氏度（℃）。")
                 .font(.caption2)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(.white.opacity(0.72))
         }
     }
 }

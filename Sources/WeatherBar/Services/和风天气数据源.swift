@@ -133,6 +133,10 @@ struct 和风天气数据源: 天气数据源协议 {
             )
         }
 
+        let 今日 = 每日.daily?.first
+        let 日出 = 合并日期时间(日期串: 今日?.fxDate, 时分串: 今日?.sunrise)
+        let 日落 = 合并日期时间(日期串: 今日?.fxDate, 时分串: 今日?.sunset)
+
         return 天气信息(
             城市名称: 城市名,
             更新时间: 当前时间,
@@ -144,7 +148,9 @@ struct 和风天气数据源: 天气数据源协议 {
             图标名称: 映射和风图标(代码: now.icon),
             逐小时预报: 逐小时列表,
             每日预报: 每日列表,
-            数据源: .qweather
+            数据源: .qweather,
+            日出时间: 日出,
+            日落时间: 日落
         )
     }
 
@@ -193,6 +199,14 @@ struct 和风天气数据源: 天气数据源协议 {
         }
     }
 
+    private static func 合并日期时间(日期串: String?, 时分串: String?) -> Date? {
+        guard let 日期串, let 时分串, !时分串.isEmpty else { return nil }
+        let 格式 = DateFormatter()
+        格式.locale = Locale(identifier: "en_US_POSIX")
+        格式.dateFormat = "yyyy-MM-dd HH:mm"
+        return 格式.date(from: "\(日期串) \(时分串)")
+    }
+
     private static func 提取小时分钟(_ iso字符串: String) -> String {
         // 示例："2026-12-17T16:00+08:00"
         guard let t位置 = iso字符串.firstIndex(of: "T") else { return iso字符串 }
@@ -237,6 +251,8 @@ private struct 和风每日响应: Decodable {
         let tempMin: String
         let iconDay: String
         let textDay: String
+        let sunrise: String?
+        let sunset: String?
     }
 
     let code: String
